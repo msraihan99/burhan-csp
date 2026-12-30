@@ -101,3 +101,18 @@
   - `frontend/src/App.tsx`: Wired `BrowserRouter` routes with automatic scroll-to-top
 - **Rationale & Decisions**: User requested a much more attractive design, more pages & functionality, and full device responsiveness after previewing the initial single-page layout.
 - **Current Verification**: Running `tsc -b && vite build` to confirm zero errors; live dev server auto-updates via Vite HMR at `http://127.0.0.1:5173/`.
+
+### 2026-12-29 17:10 - GitHub Upload
+- **Author/Agent**: Agent
+- **Summary**: Added `.gitignore`, initialized Git repository on `main`, committed all 63 project files (`26c40ef`), and pushed to `https://github.com/msraihan99/burhan-csp`.
+- **Files Affected**:
+  - `.gitignore`: Added ignores for `node_modules/`, `dist/`, `target/`, `.env*`, IDE files, and logs
+- **Current Verification**: `git push -u origin main` succeeded (`[new branch] main -> main`).
+
+### 2026-12-30 11:57 - Added Backend Dockerfile for Free Hosting
+- **Author/Agent**: Agent
+- **Summary**: Added multi-stage `backend/Dockerfile` and `backend/.dockerignore` so the Spring Boot 3.3.5 (Java 17) backend can be deployed directly to Render's free Docker Web Service from GitHub.
+- **Files Affected**:
+  - `backend/Dockerfile`: Multi-stage Maven 3.9.9 + Eclipse Temurin 17 build and Alpine JRE runtime reading Render's `PORT` environment variable
+  - `backend/.dockerignore`: Excludes `target/`, `.git/`, logs, and IDE folders from Docker build context
+- **Current Verification**: Pushing directly to `origin/main` (`https://github.com/msraihan99/burhan-csp`).
