@@ -116,3 +116,12 @@
   - `backend/Dockerfile`: Multi-stage Maven 3.9.9 + Eclipse Temurin 17 build and Alpine JRE runtime reading Render's `PORT` environment variable
   - `backend/.dockerignore`: Excludes `target/`, `.git/`, logs, and IDE folders from Docker build context
 - **Current Verification**: Pushing directly to `origin/main` (`https://github.com/msraihan99/burhan-csp`).
+
+### 2026-12-30 12:22 - Prepared Frontend for Vercel Deployment
+- **Author/Agent**: Agent
+- **Summary**: Added `frontend/vercel.json` SPA rewrite rule, `frontend/src/vite-env.d.ts` Vite client types, and updated `frontend/src/lib/api.ts` to read `VITE_API_BASE_URL` (falling back to `/api` for local dev proxy).
+- **Files Affected**:
+  - `frontend/vercel.json`: Rewrites all routes to `/index.html` so React Router deep links never 404 on refresh
+  - `frontend/src/lib/api.ts`: Supports `VITE_API_BASE_URL` with trailing slash normalization
+  - `frontend/src/vite-env.d.ts`: Enables TypeScript typing for `import.meta.env`
+- **Current Verification**: `tsc -b && vite build` passed cleanly in 4.03s (`dist/assets/index-CwFu1KmD.js`, 124.27 kB gzip).
